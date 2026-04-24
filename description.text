@@ -1,0 +1,83 @@
+// ถ้าจะรันพิมพ์ใน Terminal ว่่า npm run dev
+
+// State & UseState
+import { useState } from "react";
+
+function App() {
+  const name = "ชาลี";
+  const [age, setAge] = useState(30);
+
+  return (
+    <div>
+      <h1>สวัสดีครับคุณ {name}</h1>
+      <h2>อายุ : {age} ปี</h2>
+      <button onClick={()=>setAge(age + 1)}>เพิ่มอายุ</button>
+      <button onClick={()=>setAge(age - 1)}>ลดอายุ</button>
+      <button onClick={()=>setAge(30)}>รีเซ็ต</button>
+    </div>
+  );
+}
+
+export default App;
+
+// Array State
+import { useState } from "react";
+
+function App() {
+  const [data, setData] = useState([
+    { id: 1, name: "Piyapat", gender: "Male" },
+    { id: 2, name: "Pongsakorn", gender: "Male" },
+    { id: 3, name: "Piyatida", gender: "Female" },
+  ]);
+  return (
+    <>
+      <h1>จำนวนประชากร {data.length} คน</h1>
+      <ul>
+        {data.map((item) => (
+          <li key={item.id}><h3>{item.name} | {item.gender}</h3></li>
+        ))} 
+      </ul>
+    </>
+  );
+}
+export default App;
+
+// boolean State
+// ซ่อน แสดง ข้อมูล
+import { useState } from "react";
+
+function App() {
+  const [data, setData] = useState([
+    { id: 1, name: "Piyapat", gender: "Male" },
+    { id: 2, name: "Pongsakorn", gender: "Male" },
+    { id: 3, name: "Piyatida", gender: "Female" },
+  ]);
+  const [show, setShow] = useState(true);
+  return (
+    <>
+      <h1>จำนวนประชากร {data.length} คน</h1>
+      <button onClick={()=>setShow(!show)}>{show ? "ซ่อน": "แสดง"}</button>
+      <ul>
+        {show &&data.map((item) => (
+          <li key={item.id}><h3>{item.name} | {item.gender}</h3></li>
+        ))} 
+      </ul>
+    </>
+  );
+}
+export default App;
+
+//การสร้าง Component
+สร้างโฟรเดอร์ components ใน src แล้วสร้างไฟล์ใน components ชื่อควรสอดคล้องเช่น PersonList.jsx ไว้เก็บข้อมูล 
+ใน PersonList.jsx ต้องมี export default PersonList และภายใน App.jsx ต้อง import PersonList from "./components/PersonList"; ด้วย
+
+// โฟรเดอร์ public
+- ไฟล์ในโฟรเดอร์นี้จะไม่ถูกประมวลผล หรือ ไม่ถูก Compile/Bundle ด้วย vite
+- สามารถเข้าถึงตำแหน่งไฟล์ผ่าน URL โดยตรง เช่น <img src="/logo.png" /> 
+- โฟรเดอร์นี้จะเหมาะสำหรับจัดเก็บไฟล์ที่มี URL คงที่ เช่น favicon, รูปโลโก้ ( เหมาะสำหรับทำงานกับไฟล์ขนนาดใหญ่ )
+
+// โฟรเดอร์ src / assets
+- ไฟล์ในโฟรเดอร์นี้จะถูกประมวลผลหรือมีการ Compile/Bundle ด้วย vite
+- สามารถเข้าถึงตำแหน่งไฟล์ผ่านคำสั่ง import เช่น import logo from '../assets/logo.png'
+- โฟรเดอร์นี้จะเหมาะสำหรับจัดเก็บไฟล์ขนาดเล็กถึงปานกลาง
+
